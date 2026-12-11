@@ -654,11 +654,12 @@
       note.textContent = '비워 두면 기본 운세로 바로 깨져요';
     }
   }
-  function applyBirth(birth, announce) {
+  function applyBirth(birth, announce, sync) {
     var prev = state.birth;
     state.birth = birth || '';
     saveState();
-    setSelects('b', state.birth);
+    if (sync === false) paintBadges($('bBadges'), state.birth);
+    else setSelects('b', state.birth);
     paintHeroNote();
     if (resultEl && !resultEl.hidden) {
       paintBirthBlock(state.days[todayKey]);
@@ -808,8 +809,7 @@
     ['bYear', 'bMonth', 'bDay'].forEach(function (id) {
       $(id).addEventListener('change', function () {
         if (id === 'bYear' || id === 'bMonth') syncDays('b');
-        var b = birthFromSelects('b');
-        applyBirth(b, false);
+        applyBirth(birthFromSelects('b'), false, false);
       });
     });
 
