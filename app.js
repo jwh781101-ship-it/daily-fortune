@@ -305,6 +305,31 @@
     o.connect(g); g.connect(master); o.start(t0); o.stop(t0 + 0.16);
   }
 
+  function playPaper() {
+    if (!state.sound) return;
+    var a = unlockAudio(); if (!a) return;
+    var t0 = a.currentTime + 0.005;
+    /* 종이가 스르륵 펼쳐지는 소리 */
+    var src = a.createBufferSource(); src.buffer = noiseBuffer(a, 0.34);
+    var bp = a.createBiquadFilter(); bp.type = 'bandpass'; bp.Q.value = 0.8;
+    bp.frequency.setValueAtTime(900, t0);
+    bp.frequency.exponentialRampToValueAtTime(2900, t0 + 0.3);
+    var g = a.createGain();
+    g.gain.setValueAtTime(0.0001, t0);
+    g.gain.linearRampToValueAtTime(0.075, t0 + 0.05);
+    g.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.32);
+    src.connect(bp); bp.connect(g); g.connect(master);
+    src.start(t0); src.stop(t0 + 0.36);
+    /* 반짝 */
+    var o = a.createOscillator(), g2 = a.createGain();
+    o.type = 'sine'; o.frequency.setValueAtTime(1480, t0 + 0.16);
+    o.frequency.exponentialRampToValueAtTime(2340, t0 + 0.3);
+    g2.gain.setValueAtTime(0.0001, t0 + 0.16);
+    g2.gain.linearRampToValueAtTime(0.05, t0 + 0.19);
+    g2.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.42);
+    o.connect(g2); g2.connect(master); o.start(t0 + 0.16); o.stop(t0 + 0.44);
+  }
+
   /* ── 콘페티 ─────────────────────────────────────── */
   var confettiCv = $('confetti'), confettiCtx = null, confettiRAF = 0, confettiParts = [];
 
@@ -481,8 +506,7 @@
     if (opening) return;
     opening = true;
     cookieBtn.disabled = true;
-
-    if (state.sound) { unlockAudio(); playCrack(); }
+    unlockAudio();
 
     var rec = state.days[todayKey];
     if (!rec) {
@@ -493,30 +517,42 @@
     }
 
     if (reduceMotion()) {
+      cookieBtn.classList.add('is-cracked', 'is-unfold', 'is-flying');
       showResult(rec, false);
       opening = false;
-      setTimeout(function () { if (state.sound) playFanfare(); }, 120);
+      setTimeout(function () { playFanfare(); }, 120);
       return;
     }
 
+    /* 1) 부르르 떨다가 */
     cookieBtn.classList.add('is-shaking');
 
+    /* 2) 바삭! 왼쪽·오른쪽 조각으로 갈라지며 벌어짐 (+부스러기·번쩍) */
     setTimeout(function () {
       cookieBtn.classList.remove('is-shaking');
       cookieBtn.classList.add('is-cracked');
+      playCrack();
       confettiBurst();
-      if (navigator.vibrate) { try { navigator.vibrate([12, 40, 18]); } catch (e) {} }
-    }, 520);
+      if (navigator.vibrate) { try { navigator.vibrate([14, 38, 22]); } catch (e) {} }
+    }, 300);
 
-    setTimeout(function () { cookieBtn.classList.add('is-flying'); }, 820);
+    /* 3) 틈에서 접힌 종이쪽지가 솟아올랐다가 좌우로 펼쳐짐 */
+    setTimeout(function () {
+      cookieBtn.classList.add('is-unfold');
+      playPaper();
+    }, 690);
 
-    setTimeout(function () { hero.classList.add('is-leaving'); }, 1090);
+    /* 4) 쪽지가 떠오르며 결과 화면으로 */
+    setTimeout(function () {
+      cookieBtn.classList.add('is-flying');
+      hero.classList.add('is-leaving');
+    }, 1080);
 
     setTimeout(function () {
       showResult(rec, true);
       playFanfare();
       opening = false;
-    }, 1440);
+    }, 1180);
   }
 
   /* ── 남은 시간 ──────────────────────────────────── */

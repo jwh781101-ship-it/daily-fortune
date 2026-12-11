@@ -32,7 +32,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="./styles.css?v=11">
+<link rel="stylesheet" href="./styles.css?v=12">
 
 <script type="application/ld+json">
 {
@@ -99,91 +99,41 @@
       </div>
 
       <button class="cookie-btn" id="cookieBtn" type="button" aria-label="오늘의 포춘쿠키를 깨뜨립니다">
-        <span class="paper-strip" id="paperStrip" aria-hidden="true"><i class="seal">運</i></span>
-        <span class="cookie-float">
-          <svg class="cookie" id="cookieSvg" viewBox="40 50 320 200" aria-hidden="true">
-            <defs>
-              <radialGradient id="gL" cx="30%" cy="14%" r="98%">
-                <stop offset="0" stop-color="#FFFBDC"/>
-                <stop offset=".30" stop-color="#FFE171"/>
-                <stop offset=".68" stop-color="#FFAE2E"/>
-                <stop offset="1" stop-color="#E87B0B"/>
-              </radialGradient>
-              <radialGradient id="gR" cx="64%" cy="16%" r="100%">
-                <stop offset="0" stop-color="#FFF6C9"/>
-                <stop offset=".32" stop-color="#FFD54F"/>
-                <stop offset=".70" stop-color="#FF9C16"/>
-                <stop offset="1" stop-color="#D06A05"/>
-              </radialGradient>
-              <clipPath id="clipL"><path d="M200,62 C142,64 90,104 52,186 C96,220 148,234 200,240 C194,200 194,140 200,62 Z"/></clipPath>
-              <clipPath id="clipR"><path d="M200,62 C194,140 194,200 200,240 C252,234 304,220 348,186 C310,104 258,64 200,62 Z"/></clipPath>
-              <filter id="soft8" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="9"/></filter>
-              <filter id="soft5" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="5"/></filter>
-            </defs>
+        <span class="cookie-stage" id="cookieStage">
+          <picture class="ck-whole">
+            <source type="image/webp" srcset="./assets/cookie-whole.webp?v=12">
+            <img src="./assets/cookie-whole.png?v=12" width="600" height="514" alt="" decoding="async" fetchpriority="high">
+          </picture>
 
-            <g class="half half-l">
-              <path d="M200,62 C142,64 90,104 52,186 C96,220 148,234 200,240 C194,200 194,140 200,62 Z" fill="url(#gL)" stroke="#33241A" stroke-width="6" stroke-linejoin="round"/>
-              <g clip-path="url(#clipL)">
-                <ellipse cx="196" cy="292" rx="176" ry="66" fill="#8A4A05" opacity=".30" filter="url(#soft8)"/>
-                <ellipse cx="148" cy="86" rx="104" ry="42" fill="#FFFDEB" opacity=".70" filter="url(#soft8)"/>
-                <g fill="none" stroke="#B4610A" stroke-opacity=".26" stroke-width="2.4" stroke-linecap="round">
-                  <path d="M62,180 C86,156 110,140 136,130"/>
-                  <path d="M70,194 C96,184 122,178 150,176"/>
-                  <path d="M64,204 C90,210 116,216 142,220"/>
-                </g>
-                <g fill="#C4700F" opacity=".22">
-                  <circle cx="92" cy="172" r="4"/><circle cx="118" cy="200" r="3"/>
-                  <circle cx="74" cy="196" r="2.6"/><circle cx="140" cy="120" r="3"/>
-                </g>
-              </g>
-            </g>
+          <span class="ck-halves" aria-hidden="true">
+            <picture class="ck-half ck-l">
+              <source type="image/webp" srcset="./assets/cookie-left.webp?v=12">
+              <img src="./assets/cookie-left.png?v=12" width="600" height="514" alt="" decoding="async">
+            </picture>
+            <picture class="ck-half ck-r">
+              <source type="image/webp" srcset="./assets/cookie-right.webp?v=12">
+              <img src="./assets/cookie-right.png?v=12" width="600" height="514" alt="" decoding="async">
+            </picture>
+          </span>
 
-            <g class="half half-r">
-              <path d="M200,62 C194,140 194,200 200,240 C252,234 304,220 348,186 C310,104 258,64 200,62 Z" fill="url(#gR)" stroke="#33241A" stroke-width="6" stroke-linejoin="round"/>
-              <g clip-path="url(#clipR)">
-                <ellipse cx="204" cy="292" rx="176" ry="66" fill="#8A4A05" opacity=".32" filter="url(#soft8)"/>
-                <ellipse cx="266" cy="92" rx="96" ry="40" fill="#FFF8D2" opacity=".62" filter="url(#soft8)"/>
-                <g fill="none" stroke="#B45C07" stroke-opacity=".26" stroke-width="2.4" stroke-linecap="round">
-                  <path d="M338,180 C314,156 290,140 264,130"/>
-                  <path d="M330,194 C304,184 278,178 250,176"/>
-                  <path d="M336,204 C310,210 284,216 258,220"/>
-                </g>
-                <g fill="#C4700F" opacity=".22">
-                  <circle cx="308" cy="172" r="4"/><circle cx="282" cy="200" r="3"/>
-                  <circle cx="326" cy="196" r="2.6"/><circle cx="260" cy="120" r="3"/>
-                </g>
-              </g>
-            </g>
+          <span class="ck-flash" aria-hidden="true"></span>
 
-            <g class="seam">
-              <path d="M200,62 C194,140 194,200 200,240" fill="none" stroke="#7A4207" stroke-opacity=".30" stroke-width="9" filter="url(#soft5)"/>
-              <path d="M200,62 C194,140 194,200 200,240" fill="none" stroke="#FFF3C4" stroke-opacity=".55" stroke-width="1.8" transform="translate(4.5,0)"/>
-            </g>
+          <span class="ck-crumbs" aria-hidden="true">
+            <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+          </span>
 
-            <g class="face">
-              <ellipse cx="170" cy="148" rx="9" ry="11.5" fill="#33241A"/>
-              <ellipse cx="230" cy="148" rx="9" ry="11.5" fill="#33241A"/>
-              <circle cx="173" cy="144" r="3.1" fill="#FFFFFF"/>
-              <circle cx="233" cy="144" r="3.1" fill="#FFFFFF"/>
-              <ellipse cx="140" cy="172" rx="13" ry="8" fill="#FF7E9D" opacity=".55"/>
-              <ellipse cx="260" cy="172" rx="13" ry="8" fill="#FF7E9D" opacity=".55"/>
-              <path d="M185,166 Q200,183 215,166" fill="none" stroke="#33241A" stroke-width="5.4" stroke-linecap="round"/>
-            </g>
-
-            <g class="crumbs" aria-hidden="true">
-              <circle cx="200" cy="150" r="4"/><circle cx="200" cy="150" r="3"/>
-              <circle cx="200" cy="150" r="3.5"/><circle cx="200" cy="150" r="2.6"/>
-              <circle cx="200" cy="150" r="3.2"/><circle cx="200" cy="150" r="2.2"/>
-              <circle cx="200" cy="150" r="2.8"/><circle cx="200" cy="150" r="2.4"/>
-            </g>
-
-            <g class="sparks" aria-hidden="true">
-              <path class="spark s1" d="M82 90 Q82 104 96 104 Q82 104 82 118 Q82 104 68 104 Q82 104 82 90 Z" fill="#FF6B8B"/>
-              <path class="spark s2" d="M318 108 Q318 119 329 119 Q318 119 318 130 Q318 119 307 119 Q318 119 318 108 Z" fill="#3DD6C4"/>
-              <path class="spark s3" d="M306 210 Q306 219 315 219 Q306 219 306 228 Q306 219 297 219 Q306 219 306 210 Z" fill="#5AB0FF"/>
-              <path class="spark s4" d="M96 208 Q96 216 104 216 Q96 216 96 224 Q96 216 88 216 Q96 216 96 208 Z" fill="#FFB703"/>
-            </g>
-          </svg>
+          <span class="ck-note" id="paperStrip" aria-hidden="true">
+            <span class="note-strip"><b>運</b></span>
+            <span class="note-card">
+              <span class="fp fp-l"></span>
+              <span class="fp fp-r"></span>
+            </span>
+            <span class="note-face">
+              <b class="note-seal">運</b>
+              <span class="note-lines"><i></i><i></i><i></i></span>
+              <em class="note-cap">오늘의 쪽지</em>
+            </span>
+          </span>
         </span>
       </button>
 
@@ -393,10 +343,10 @@
 <!-- 광고 자리: AdSense 승인 후 아래 영역에 광고 단위를 넣으면 됩니다. -->
 <div id="ad-slot" class="ad-slot" hidden></div>
 
-<script src="./data/fortunes.js?v=11" defer></script>
-<script src="./data/quotes.js?v=11" defer></script>
-<script src="./data/birth.js?v=11" defer></script>
-<script src="./card.js?v=11" defer></script>
-<script src="./app.js?v=11" defer></script>
+<script src="./data/fortunes.js?v=12" defer></script>
+<script src="./data/quotes.js?v=12" defer></script>
+<script src="./data/birth.js?v=12" defer></script>
+<script src="./card.js?v=12" defer></script>
+<script src="./app.js?v=12" defer></script>
 </body>
 </html>
