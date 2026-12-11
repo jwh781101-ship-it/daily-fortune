@@ -636,7 +636,7 @@
     $(pre + 'Month').value = b[1] ? String(+b[1]) : '';
     syncDays(pre);
     $(pre + 'Day').value = b[2] ? String(+b[2]) : '';
-    paintBadges($(pre + 'Badges'), birth);
+    paintBadges($(pre === 'b' ? 'bBadges' : 'sheetBadges'), birth);
   }
   function paintBadges(el, birth) {
     if (!el) return;
@@ -679,7 +679,7 @@
   function openBirthSheet() {
     pendingBirth = state.birth || '';
     setSelects('s', pendingBirth);
-    $('sheetHint').textContent = pendingBirth ? '저장하면 오늘 운세를 다시 볼 수 있어요' : '비워 두면 기본 운세로 볼 수 있어요';
+    $('sheetHint').textContent = pendingBirth ? '생년월일을 바꾸면 오늘 운세를 새로 볼 수 있어요' : '비워 두면 기본 운세로 볼 수 있어요';
     birthSheet.hidden = false;
     document.body.style.overflow = 'hidden';
     $('birthClose').focus();
