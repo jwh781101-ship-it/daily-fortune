@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://jwh781101-ship-it.github.io/daily-fortune/sitemap.xml
