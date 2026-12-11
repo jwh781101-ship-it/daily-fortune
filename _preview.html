@@ -26,5 +26,20 @@
   f.srcdoc = html;
 })();
 </script>
+<script>
+/* 개발용: 연출의 중간 상태를 화면에 잡아 두기 위한 정지 훅 */
+window.appHold = function (classes) {
+  var f = document.getElementById('dev');
+  var d = f.contentWindow.document;
+  var b = d.getElementById('cookieBtn');
+  b.classList.remove('is-shaking', 'is-cracked', 'is-unfold', 'is-flying');
+  void b.offsetWidth;
+  (classes || '').split(' ').forEach(function (c) { if (c) b.classList.add(c); });
+  return 'held: ' + b.className;
+};
+window.appErrs = function () {
+  try { return document.getElementById('dev').contentWindow.__errs || []; } catch (e) { return ['cross-origin']; }
+};
+</script>
 </body>
 </html>
