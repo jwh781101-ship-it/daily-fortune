@@ -5,10 +5,26 @@
 <title>390×844 preview</title>
 <style>
   html,body{margin:0;height:100%;background:#1e1e24;display:grid;place-items:center}
-  iframe{width:390px;height:844px;border:0;background:#fff;display:block;border-radius:0}
+  iframe{width:390px;height:844px;border:0;background:#fff;display:block}
 </style>
 </head>
 <body>
-<iframe id="dev" src="./index.html?pv=1" title="preview"></iframe>
+<iframe id="dev" title="preview"></iframe>
+<script>
+(async function () {
+  try { localStorage.removeItem('dailyFortune.v2'); } catch (e) {}
+  var guard = '<script>' +
+    'window.__errs=[];' +
+    'window.addEventListener("error",function(e){window.__errs.push((e.message||"")+" @ "+(e.filename||"")+":"+(e.lineno||0));});' +
+    'window.addEventListener("unhandledrejection",function(e){window.__errs.push("rejection: "+e.reason);});' +
+    '(function(){var ce=console.error;console.error=function(){window.__errs.push("console.error: "+Array.prototype.join.call(arguments," "));ce.apply(console,arguments);};})();' +
+    '<\/script>';
+  var res = await fetch('./index.html?cb=' + Date.now());
+  var html = await res.text();
+  html = html.replace('<head>', '<head>' + guard);
+  var f = document.getElementById('dev');
+  f.srcdoc = html;
+})();
+</script>
 </body>
 </html>
