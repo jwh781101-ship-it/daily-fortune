@@ -1,4 +1,4 @@
-/* 오늘의 포춘쿠키 — app.js */
+/* 오늘의 포춘쿠키 — app.js (깨발랄 리뉴얼 · 효과음 · 생년월일 맞춤) */
 (function () {
   'use strict';
 
@@ -13,13 +13,16 @@
   var C = window.LUCKY_COLORS || [];
   var A = window.LUCKY_ACTIONS || [];
   var Q = window.QUOTES || [];
+  var ZODIAC = window.ZODIAC || [];
+  var STARS = window.STAR_SIGNS || [];
 
   var $ = function (id) { return document.getElementById(id); };
 
   var hero = $('hero'), cookieBtn = $('cookieBtn'), resultEl = $('result'),
-      stage = $('stage'), shelf = $('shelf'), toastEl = $('toast');
+      stage = $('stage'), shelf = $('shelf'), birthSheet = $('birthSheet'), toastEl = $('toast');
 
   var state, todayKey, opening = false, cardBlob = null, countTimer = null, storageOK = true;
+  var pendingBirth = '';
 
   /* ── 날짜 (KST) ─────────────────────────────────── */
   function kstKey(d) {
@@ -41,14 +44,27 @@
       return shortLabel(kstKey(d));
     }
   }
+  function kstCompact(d) {
+    d = d || new Date();
+    try {
+      return new Intl.DateTimeFormat('ko-KR', { timeZone: TZ, month: 'long', day: 'numeric', weekday: 'short' }).format(d);
+    } catch (e) {
+      return shortLabel(kstKey(d));
+    }
+  }
   function shortLabel(key) {
     var p = key.split('-');
-    var wd = '일월화수목금토'[new Date(Date.UTC(+p[0], +p[1] - 1, +p[2])).getUTCDay()];
+    var wd = '일월화목금토'[new Date(Date.UTC(+p[0], +p[1] - 1, +p[2])).getUTCDay()];
     return p[0] + '.' + p[1] + '.' + p[2] + ' (' + wd + ')';
   }
   function msToMidnight() {
     var t = Date.now() + KST_MS;
     return 86400000 - (t % 86400000);
+  }
+  function daysInMonth(y, m) {
+    if (!y) y = 2000;
+    if (!m) return 31;
+    return new Date(Date.UTC(y, m, 0)).getUTCDate();
   }
 
   /* ── 시드 난수 ──────────────────────────────────── */
@@ -89,6 +105,7 @@
     if (!s.uid) s.uid = makeUid();
     if (!s.days || typeof s.days !== 'object') s.days = {};
     if (typeof s.sound !== 'boolean') s.sound = true;
+    if (typeof s.birth !== 'string') s.birth = '';
     return s;
   }
   function saveState() {
@@ -100,24 +117,65 @@
     keys.slice(MAX_DAYS).forEach(function (k) { delete state.days[k]; });
   }
 
+  /* ── 띠 · 별자리 ────────────────────────────────── */
+  function zodiacOf(year) {
+    if (!ZODIAC.length) return null;
+    var i = ((year - 1900) % 12 + 12) % 12;
+    return ZODIAC[i] || null;
+  }
+  function starOf(m, d) {
+    for (var i = 0; i < STARS.length; i++) {
+      var st = STARS[i], f = st.f, t = st.t;
+      var after = (m > f[0]) || (m === f[0] && d >= f[1]);
+      var before = (m < t[0]) || (m === t[0] && d <= t[1]);
+      if (f[0] <= t[0] ? (after && before) : (after || before)) return st;
+    }
+    return STARS[0] || null;
+  }
+  function birthInfo(birth) {
+    if (!birth || birth.length < 10) return null;
+    var y = +birth.slice(0, 4), m = +birth.slice(5, 7), d = +birth.slice(8, 10);
+    if (!y || !m || !d) return null;
+    return { y: y, m: m, d: d, z: zodiacOf(y), s: starOf(m, d), label: y + '년 ' + m + '월 ' + d + '일' };
+  }
+  function birthFromSelects(pre) {
+    var y = $(pre + 'Year').value, m = $(pre + 'Month').value, d = $(pre + 'Day').value;
+    if (!y || !m || !d) return '';
+    return y + '-' + pad(+m) + '-' + pad(+d);
+  }
+
   /* ── 오늘의 쪽지 뽑기 ───────────────────────────── */
-  function makeRecord(key) {
-    var r = mulberry32(hashStr(key + '|' + state.uid));
+  function makeRecord(key, birth) {
+    birth = birth || '';
+    var r = mulberry32(hashStr(key + '|' + birth + '|' + state.uid));
     function pick(arr) { return arr && arr.length ? Math.floor(r() * arr.length) : 0; }
     var rec = {
       d: key,
       fi: pick(D), qi: pick(Q), ci: pick(C), ai: pick(A),
       mi: pick(L.money), li: pick(L.love), wi: pick(L.work), hi: pick(L.health),
       num: 1 + Math.floor(r() * 99),
+      b: birth,
+      zl: Math.floor(r() * 3),
+      sl: Math.floor(r() * 3),
       t: Date.now()
     };
     return rec;
+  }
+
+  function lineFor(sign, rec, which) {
+    if (!sign || !sign.l || !sign.l.length) return '';
+    var idx = which === 'z' ? rec.zl : rec.sl;
+    if (typeof idx !== 'number' || !sign.l[idx]) {
+      idx = hashStr(rec.d + '|' + (rec.b || '') + '|' + which) % sign.l.length;
+    }
+    return sign.l[idx % sign.l.length] || '';
   }
 
   function view(rec) {
     var f = D[rec.fi] || { t: '오늘의 쪽지', s: 3, d: '' };
     var q = Q[rec.qi] || { q: '', a: '', n: '' };
     var col = C[rec.ci] || { n: '—', c: '#dddddd' };
+    var bd = birthInfo(rec.b);
     return {
       title: f.t || '오늘의 쪽지',
       stars: f.s || 3,
@@ -129,52 +187,197 @@
       quote: q.q || '', author: q.a || '', note: q.n || '',
       colorName: col.n, colorHex: col.c,
       number: rec.num || 7,
-      action: A[rec.ai] || '오늘 하고 싶은 일 하나'
+      action: A[rec.ai] || '오늘 하고 싶은 일 하나',
+      birth: rec.b || '',
+      zodiac: bd ? bd.z : null,
+      starSign: bd ? bd.s : null,
+      zodiacLine: bd ? lineFor(bd.z, rec, 'z') : '',
+      starLine: bd ? lineFor(bd.s, rec, 's') : '',
+      zodiacName: bd && bd.z ? bd.z.e + ' ' + bd.z.n : '',
+      starName: bd && bd.s ? bd.s.e + ' ' + bd.s.n : ''
     };
   }
 
   /* ── 소리 ───────────────────────────────────────── */
-  var ac = null;
-  function audio() {
-    if (!state.sound) return null;
+  var ac = null, master = null, primed = false;
+
+  function unlockAudio() {
     try {
       var AC = window.AudioContext || window.webkitAudioContext;
       if (!AC) return null;
-      if (!ac) ac = new AC();
-      if (ac.state === 'suspended') ac.resume();
+      if (!ac) {
+        ac = new AC();
+        master = ac.createGain();
+        master.gain.value = 0.85;
+        master.connect(ac.destination);
+      }
+      if (ac.state === 'suspended') { try { ac.resume(); } catch (e) {} }
       return ac;
     } catch (e) { return null; }
   }
-  function playCrack() {
-    var a = audio(); if (!a) return;
+  function primeAudio() {
+    if (primed || !state || !state.sound) return;
+    var a = unlockAudio();
+    if (!a) return;
+    primed = true;
     try {
-      var dur = 0.26, sr = a.sampleRate;
-      var buf = a.createBuffer(1, Math.floor(sr * dur), sr);
-      var d = buf.getChannelData(0);
-      for (var i = 0; i < d.length; i++) {
-        var t = i / d.length;
-        d[i] = (Math.random() * 2 - 1) * Math.pow(1 - t, 2.6) * 0.9;
-      }
-      var src = a.createBufferSource(); src.buffer = buf;
-      var bp = a.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = 2400; bp.Q.value = 0.7;
-      var g = a.createGain(); g.gain.value = 0.16;
-      src.connect(bp); bp.connect(g); g.connect(a.destination); src.start();
+      var b = a.createBuffer(1, 1, a.sampleRate);
+      var s = a.createBufferSource();
+      s.buffer = b; s.connect(a.destination); s.start(0);
     } catch (e) {}
   }
-  function playChime() {
-    var a = audio(); if (!a) return;
-    try {
-      [880, 1320, 1760].forEach(function (f, i) {
-        var o = a.createOscillator(), g = a.createGain();
-        o.type = 'sine'; o.frequency.value = f;
-        var start = a.currentTime + i * 0.045;
-        g.gain.setValueAtTime(0, start);
-        g.gain.linearRampToValueAtTime(0.055 / (i + 1), start + 0.02);
-        g.gain.exponentialRampToValueAtTime(0.0001, start + 0.9);
-        o.connect(g); g.connect(a.destination);
-        o.start(start); o.stop(start + 0.95);
-      });
-    } catch (e) {}
+  function noiseBuffer(a, dur) {
+    var sr = a.sampleRate, n = Math.max(48, Math.floor(sr * dur));
+    var buf = a.createBuffer(1, n, sr), d = buf.getChannelData(0);
+    for (var i = 0; i < n; i++) {
+      var t = i / n;
+      d[i] = (Math.random() * 2 - 1) * Math.pow(1 - t, 1.4);
+    }
+    return buf;
+  }
+  function playCrack() {
+    if (!state.sound) return;
+    var a = unlockAudio(); if (!a) return;
+    var t0 = a.currentTime + 0.005;
+    /* 바삭! 여러 번 부서지는 소리 */
+    var bursts = [
+      [0.000, 0.075, 2500, 0.30],
+      [0.055, 0.060, 3300, 0.22],
+      [0.115, 0.050, 1750, 0.16],
+      [0.170, 0.036, 4200, 0.10]
+    ];
+    bursts.forEach(function (b) {
+      var src = a.createBufferSource(); src.buffer = noiseBuffer(a, b[1]);
+      var bp = a.createBiquadFilter(); bp.type = 'bandpass';
+      bp.frequency.value = b[2]; bp.Q.value = 1.2;
+      var g = a.createGain();
+      var st = t0 + b[0];
+      g.gain.setValueAtTime(0.0001, st);
+      g.gain.linearRampToValueAtTime(b[3], st + 0.004);
+      g.gain.exponentialRampToValueAtTime(0.0001, st + b[1]);
+      src.connect(bp); bp.connect(g); g.connect(master);
+      src.start(st); src.stop(st + b[1] + 0.02);
+    });
+    /* 톡! 낮은 울림 */
+    var o = a.createOscillator(), g2 = a.createGain();
+    o.type = 'sine';
+    o.frequency.setValueAtTime(190, t0);
+    o.frequency.exponentialRampToValueAtTime(72, t0 + 0.13);
+    g2.gain.setValueAtTime(0.26, t0);
+    g2.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.17);
+    o.connect(g2); g2.connect(master); o.start(t0); o.stop(t0 + 0.19);
+  }
+  function playFanfare() {
+    if (!state.sound) return;
+    var a = unlockAudio(); if (!a) return;
+    var t0 = a.currentTime + 0.02;
+    var notes = [[523.25, 0], [659.25, 0.085], [783.99, 0.17], [1046.5, 0.255], [1318.5, 0.335]];
+    notes.forEach(function (n) {
+      var o = a.createOscillator(), g = a.createGain();
+      o.type = 'triangle'; o.frequency.value = n[0];
+      var st = t0 + n[1];
+      g.gain.setValueAtTime(0.0001, st);
+      g.gain.linearRampToValueAtTime(0.13, st + 0.012);
+      g.gain.exponentialRampToValueAtTime(0.0001, st + 0.55);
+      o.connect(g); g.connect(master); o.start(st); o.stop(st + 0.6);
+    });
+    [1568, 2093].forEach(function (f, i) {
+      var o = a.createOscillator(), g = a.createGain();
+      o.type = 'sine'; o.frequency.value = f;
+      var st = t0 + 0.36 + i * 0.05;
+      g.gain.setValueAtTime(0.0001, st);
+      g.gain.linearRampToValueAtTime(0.045, st + 0.01);
+      g.gain.exponentialRampToValueAtTime(0.0001, st + 0.5);
+      o.connect(g); g.connect(master); o.start(st); o.stop(st + 0.55);
+    });
+  }
+  function playPop() {
+    if (!state.sound) return;
+    var a = unlockAudio(); if (!a) return;
+    var t0 = a.currentTime + 0.005;
+    var o = a.createOscillator(), g = a.createGain();
+    o.type = 'sine';
+    o.frequency.setValueAtTime(620, t0);
+    o.frequency.exponentialRampToValueAtTime(1180, t0 + 0.09);
+    g.gain.setValueAtTime(0.0001, t0);
+    g.gain.linearRampToValueAtTime(0.12, t0 + 0.01);
+    g.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.14);
+    o.connect(g); g.connect(master); o.start(t0); o.stop(t0 + 0.16);
+  }
+
+  /* ── 콘페티 ─────────────────────────────────────── */
+  var confettiCv = $('confetti'), confettiCtx = null, confettiRAF = 0, confettiParts = [];
+
+  function reduceMotion() {
+    try { return window.matchMedia('(prefers-reduced-motion: reduce)').matches; }
+    catch (e) { return false; }
+  }
+
+  function confettiBurst() {
+    if (!confettiCv || reduceMotion()) return;
+    var cv = confettiCv;
+    var ctx = confettiCtx || (confettiCtx = cv.getContext('2d'));
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var W = window.innerWidth, H = window.innerHeight;
+    cv.width = Math.floor(W * dpr);
+    cv.height = Math.floor(H * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    var colors = ['#FF5C8A', '#FFB703', '#3DD6C4', '#5AB0FF', '#A78BFA', '#FF9F1C', '#FFE066', '#FF8FB1', '#7CE0D3'];
+    confettiParts = [];
+    var origins = [
+      { x: W * 0.5, y: H * 0.40, n: 66, vx: 0, spread: 12 },
+      { x: W * 0.10, y: H * 0.55, n: 34, vx: 7.5, spread: 6 },
+      { x: W * 0.90, y: H * 0.55, n: 34, vx: -7.5, spread: 6 }
+    ];
+    origins.forEach(function (o) {
+      for (var i = 0; i < o.n; i++) {
+        confettiParts.push({
+          x: o.x + (Math.random() - 0.5) * 46,
+          y: o.y + (Math.random() - 0.5) * 34,
+          vx: o.vx + (Math.random() - 0.5) * o.spread,
+          vy: -(5.5 + Math.random() * 9),
+          w: 5 + Math.random() * 8,
+          h: 7 + Math.random() * 10,
+          rot: Math.random() * Math.PI * 2,
+          vr: (Math.random() - 0.5) * 0.42,
+          c: colors[(Math.random() * colors.length) | 0],
+          shape: (Math.random() * 3) | 0,
+          life: 0,
+          ttl: 1.9 + Math.random() * 1.1
+        });
+      }
+    });
+
+    cancelAnimationFrame(confettiRAF);
+    function frame() {
+      ctx.clearRect(0, 0, W, H);
+      var alive = false;
+      for (var i = 0; i < confettiParts.length; i++) {
+        var p = confettiParts[i];
+        p.life += 1 / 60;
+        if (p.life > p.ttl) continue;
+        p.vy += 0.42;
+        p.vx *= 0.995;
+        p.x += p.vx;
+        p.y += p.vy;
+        p.rot += p.vr;
+        if (p.y < H + 60) alive = true;
+        var alpha = Math.max(0, 1 - p.life / p.ttl);
+        ctx.save();
+        ctx.globalAlpha = alpha;
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.rot);
+        ctx.fillStyle = p.c;
+        if (p.shape === 0) ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+        else if (p.shape === 1) { ctx.beginPath(); ctx.arc(0, 0, p.w * 0.45, 0, 7); ctx.fill(); }
+        else ctx.fillRect(-p.w / 2, -1.8, p.w, 3.6);
+        ctx.restore();
+      }
+      if (alive) confettiRAF = requestAnimationFrame(frame);
+      else { ctx.clearRect(0, 0, W, H); confettiParts = []; }
+    }
+    confettiRAF = requestAnimationFrame(frame);
   }
 
   /* ── 화면 채우기 ────────────────────────────────── */
@@ -182,6 +385,11 @@
     var s = '';
     for (var i = 1; i <= 5; i++) s += '<span' + (i <= n ? '' : ' class="off"') + '>★</span>';
     return s;
+  }
+  function badgeHTML(bd) {
+    if (!bd || !bd.z || !bd.s) return '';
+    return '<span class="badge">' + esc(bd.z.e) + ' ' + esc(bd.z.n) + '</span>' +
+           '<span class="badge b-star">' + esc(bd.s.e) + ' ' + esc(bd.s.n) + '</span>';
   }
 
   function fill(rec) {
@@ -191,6 +399,10 @@
     var st = $('resStars');
     st.innerHTML = starsHTML(v.stars);
     st.setAttribute('aria-label', '오늘의 운세 지수 ' + v.stars + '점 (5점 만점)');
+    var rb = $('resBadges');
+    var rbHTML = badgeHTML(birthInfo(rec.b));
+    rb.innerHTML = rbHTML;
+    rb.hidden = !rbHTML;
     $('resText').textContent = v.text;
     $('resMoney').textContent = v.money;
     $('resLove').textContent = v.love;
@@ -204,7 +416,42 @@
     $('resNumber').textContent = v.number;
     $('resAction').textContent = v.action;
     document.title = v.title + ' · 오늘의 포춘쿠키';
+    paintBirthBlock(rec);
     return v;
+  }
+
+  function paintBirthBlock(rec) {
+    var birth = state.birth || (rec && rec.b) || '';
+    var bd = birthInfo(birth);
+    var lines = $('birthLines'), empty = $('birthEmpty'), editBtn = $('btnBirthEdit');
+    if (!bd) {
+      lines.hidden = true;
+      empty.hidden = false;
+      editBtn.textContent = '🎂 생년월일 넣기';
+      return;
+    }
+    lines.hidden = false;
+    empty.hidden = true;
+    editBtn.textContent = '🎂 생년월일 바꾸기';
+    $('resZodiac').textContent = bd.z ? bd.z.e + ' ' + bd.z.n : '';
+    $('resStar').textContent = bd.s ? bd.s.e + ' ' + bd.s.n : '';
+    var zLine = '', sLine = '';
+    if (rec && rec.b === birth) {
+      zLine = lineFor(bd.z, rec, 'z');
+      sLine = lineFor(bd.s, rec, 's');
+    } else {
+      var tmp = { d: todayKey, b: birth, zl: undefined, sl: undefined };
+      zLine = lineFor(bd.z, tmp, 'z');
+      sLine = lineFor(bd.s, tmp, 's');
+    }
+    $('resZodiacLine').textContent = zLine;
+    $('resStarLine').textContent = sLine;
+  }
+
+  function updateRework() {
+    var rec = state.days[todayKey];
+    var differ = !!(rec && (rec.b || '') !== (state.birth || ''));
+    $('btnRework').hidden = !differ;
   }
 
   function showResult(rec, animate) {
@@ -216,50 +463,52 @@
       void resultEl.offsetWidth;
       resultEl.classList.add('is-entering');
     }
+    updateRework();
     startCountdown();
     cardBlob = null;
-    setTimeout(function () { buildCardBlob(rec); }, animate ? 900 : 120);
+    setTimeout(function () { buildCardBlob(rec); }, animate ? 800 : 120);
     window.scrollTo(0, 0);
   }
 
   /* ── 쿠키 깨뜨리기 ──────────────────────────────── */
-  function reduceMotion() {
-    try { return window.matchMedia('(prefers-reduced-motion: reduce)').matches; }
-    catch (e) { return false; }
-  }
-
   function crack() {
     if (opening) return;
     opening = true;
     cookieBtn.disabled = true;
 
+    if (state.sound) { unlockAudio(); playCrack(); }
+
     var rec = state.days[todayKey];
     if (!rec) {
-      rec = makeRecord(todayKey);
+      rec = makeRecord(todayKey, state.birth);
       state.days[todayKey] = rec;
       prune();
       saveState();
     }
 
-    if (reduceMotion()) { showResult(rec, false); return; }
+    if (reduceMotion()) {
+      showResult(rec, false);
+      setTimeout(function () { if (state.sound) playFanfare(); }, 120);
+      return;
+    }
 
-    playCrack();
     cookieBtn.classList.add('is-shaking');
 
     setTimeout(function () {
       cookieBtn.classList.remove('is-shaking');
       cookieBtn.classList.add('is-cracked');
+      confettiBurst();
       if (navigator.vibrate) { try { navigator.vibrate([12, 40, 18]); } catch (e) {} }
-    }, 560);
+    }, 520);
 
     setTimeout(function () { cookieBtn.classList.add('is-flying'); }, 820);
 
-    setTimeout(function () { hero.classList.add('is-leaving'); }, 1120);
+    setTimeout(function () { hero.classList.add('is-leaving'); }, 1090);
 
     setTimeout(function () {
       showResult(rec, true);
-      playChime();
-    }, 1480);
+      playFanfare();
+    }, 1440);
   }
 
   /* ── 남은 시간 ──────────────────────────────────── */
@@ -292,20 +541,21 @@
   function cardFileName() { return 'fortune-' + todayKey + '.png'; }
 
   function shareText(v) {
-    return '오늘의 포춘쿠키 🥠\n「' + v.title + '」\n' + v.quote + ' — ' + v.author + '\n' + SITE;
+    return '오늘의 포춘쿠키 🥠\n「' + v.title + '」' +
+      (v.zodiacName ? '\n' + v.zodiacName + ' · ' + v.starName : '') +
+      '\n' + v.quote + ' — ' + v.author + '\n' + SITE;
   }
 
   function toast(msg) {
     toastEl.textContent = msg;
     toastEl.classList.add('show');
     clearTimeout(toast._t);
-    toast._t = setTimeout(function () { toastEl.classList.remove('show'); }, 2200);
+    toast._t = setTimeout(function () { toastEl.classList.remove('show'); }, 2400);
   }
 
   function saveCard() {
     var rec = state.days[todayKey];
     if (!rec) return;
-    var v = view(rec);
     var go = function (blob) {
       var file;
       try { file = new File([blob], cardFileName(), { type: 'image/png' }); } catch (e) { file = null; }
@@ -358,6 +608,110 @@
       .catch(function () { return null; });
   }
 
+  /* ── 생년월일 UI ────────────────────────────────── */
+  function optionList(el, from, to, suffix, placeholder) {
+    var html = '<option value="">' + placeholder + '</option>';
+    for (var i = from; i <= to; i++) html += '<option value="' + i + '">' + i + suffix + '</option>';
+    el.innerHTML = html;
+  }
+  function buildSelects(pre) {
+    var nowY = +(kstKey().slice(0, 4));
+    optionList($(pre + 'Year'), 1930, nowY, '년', '연도');
+    optionList($(pre + 'Month'), 1, 12, '월', '월');
+    optionList($(pre + 'Day'), 1, 31, '일', '일');
+  }
+  function syncDays(pre) {
+    var dayEl = $(pre + 'Day');
+    var cur = dayEl.value;
+    var max = daysInMonth(+($(pre + 'Year').value) || 2000, +($(pre + 'Month').value) || 0);
+    var keep = cur && +cur <= max ? String(+cur) : '';
+    optionList(dayEl, 1, max, '일', '일');
+    dayEl.value = keep;
+  }
+  function setSelects(pre, birth) {
+    var b = birth ? birth.split('-') : ['', '', ''];
+    $(pre + 'Year').value = b[0] ? String(+b[0]) : '';
+    $(pre + 'Month').value = b[1] ? String(+b[1]) : '';
+    syncDays(pre);
+    $(pre + 'Day').value = b[2] ? String(+b[2]) : '';
+    paintBadges($(pre + 'Badges'), birth);
+  }
+  function paintBadges(el, birth) {
+    if (!el) return;
+    var bd = birthInfo(birth);
+    var html = badgeHTML(bd);
+    el.innerHTML = html;
+    el.hidden = !html;
+  }
+  function paintHeroNote() {
+    var note = $('birthNote');
+    var bd = birthInfo(state.birth);
+    if (bd) {
+      note.classList.add('saved');
+      note.textContent = bd.label + ' · ' + (bd.z ? bd.z.n : '') + ' · ' + (bd.s ? bd.s.n : '') + ' 저장됨';
+    } else {
+      note.classList.remove('saved');
+      note.textContent = '비워 두면 기본 운세로 바로 깨져요';
+    }
+  }
+  function applyBirth(birth, announce) {
+    var prev = state.birth;
+    state.birth = birth || '';
+    saveState();
+    setSelects('b', state.birth);
+    paintHeroNote();
+    if (resultEl && !resultEl.hidden) {
+      paintBirthBlock(state.days[todayKey]);
+      updateRework();
+    }
+    if (announce && prev !== state.birth) {
+      if (state.birth) {
+        var bd = birthInfo(state.birth);
+        toast(bd ? bd.label + ' 저장! 맞춤 운세 준비 완료' : '생년월일을 저장했어요');
+      } else {
+        toast('생년월일을 지웠어요');
+      }
+    }
+  }
+  function openBirthSheet() {
+    pendingBirth = state.birth || '';
+    setSelects('s', pendingBirth);
+    $('sheetHint').textContent = pendingBirth ? '저장하면 오늘 운세를 다시 볼 수 있어요' : '비워 두면 기본 운세로 볼 수 있어요';
+    birthSheet.hidden = false;
+    document.body.style.overflow = 'hidden';
+    $('birthClose').focus();
+  }
+  function closeBirthSheet() {
+    birthSheet.hidden = true;
+    document.body.style.overflow = '';
+  }
+  function onSheetChange() {
+    syncDays('s');
+    pendingBirth = birthFromSelects('s');
+    paintBadges($('sheetBadges'), pendingBirth);
+    var bd = birthInfo(pendingBirth);
+    $('sheetHint').textContent = bd
+      ? bd.label + ' · ' + (bd.z ? bd.z.n : '') + ' · ' + (bd.s ? bd.s.n : '')
+      : '비워 두면 기본 운세로 볼 수 있어요';
+  }
+
+  function rework() {
+    if (opening) return;
+    opening = true;
+    var rec = makeRecord(todayKey, state.birth);
+    state.days[todayKey] = rec;
+    prune();
+    saveState();
+    cardBlob = null;
+    showResult(rec, true);
+    if (state.sound) { unlockAudio(); playFanfare(); }
+    confettiBurst();
+    toast('생년월일 맞춤 운세로 다시 봤어요');
+    var b = $('btnRework');
+    b.hidden = true;
+    setTimeout(function () { opening = false; }, 600);
+  }
+
   /* ── 보관함 ─────────────────────────────────────── */
   function renderShelf() {
     var list = $('shelfList');
@@ -365,7 +719,7 @@
     list.innerHTML = '';
     $('shelfEmpty').hidden = keys.length > 0;
 
-    keys.forEach(function (k, i) {
+    keys.forEach(function (k) {
       var rec = state.days[k];
       var v = view(rec);
       var li = document.createElement('li');
@@ -384,6 +738,7 @@
       var detail = document.createElement('div');
       detail.className = 'shelf-detail';
       detail.innerHTML =
+        (v.zodiacName ? '<p class="meta">' + esc(v.zodiacName) + ' · ' + esc(v.starName) + '</p>' : '') +
         '<p>' + esc(v.text) + '</p>' +
         '<p class="q">“' + esc(v.quote) + '”</p>' +
         '<p class="meta">— ' + esc(v.author) + '</p>' +
@@ -428,11 +783,12 @@
     prune();
     if (Object.keys(state.days).length !== before) saveState();
 
-    $('todayLabel').textContent = kstLong();
+    $('todayLabel').textContent = kstCompact();
+
     var sBtn = $('soundBtn');
     var paintSound = function () {
       sBtn.setAttribute('aria-pressed', state.sound ? 'true' : 'false');
-      $('soundIcon').textContent = state.sound ? '🔔' : '🔕';
+      $('soundIcon').textContent = state.sound ? '🔊' : '🔇';
       sBtn.setAttribute('aria-label', state.sound ? '효과음 끄기' : '효과음 켜기');
     };
     paintSound();
@@ -440,7 +796,21 @@
       state.sound = !state.sound;
       saveState();
       paintSound();
-      if (state.sound) playChime();
+      if (state.sound) { unlockAudio(); playPop(); }
+    });
+
+    /* 생년월일 */
+    buildSelects('b');
+    buildSelects('s');
+    setSelects('b', state.birth);
+    paintHeroNote();
+
+    ['bYear', 'bMonth', 'bDay'].forEach(function (id) {
+      $(id).addEventListener('change', function () {
+        if (id === 'bYear' || id === 'bMonth') syncDays('b');
+        var b = birthFromSelects('b');
+        applyBirth(b, false);
+      });
     });
 
     var rec = state.days[todayKey];
@@ -454,9 +824,15 @@
       cookieBtn.addEventListener('click', crack);
     }
 
+    /* 오디오 잠금 해제(첫 터치) */
+    ['pointerdown', 'touchstart'].forEach(function (ev) {
+      window.addEventListener(ev, primeAudio, { once: true, passive: true });
+    });
+
     $('btnCard').addEventListener('click', saveCard);
     $('btnShare').addEventListener('click', shareResult);
     $('btnCopy').addEventListener('click', copyLink);
+    $('btnRework').addEventListener('click', rework);
     $('btnShelf').addEventListener('click', openShelf);
     $('btnShelf2').addEventListener('click', openShelf);
     $('shelfClose').addEventListener('click', closeShelf);
@@ -464,8 +840,37 @@
     shelf.addEventListener('click', function (e) {
       if (e.target && e.target.getAttribute('data-close')) closeShelf();
     });
+
+    $('btnBirthEdit').addEventListener('click', openBirthSheet);
+    $('birthClose').addEventListener('click', closeBirthSheet);
+    birthSheet.addEventListener('click', function (e) {
+      if (e.target && e.target.getAttribute('data-close')) closeBirthSheet();
+    });
+    ['sYear', 'sMonth', 'sDay'].forEach(function (id) {
+      $(id).addEventListener('change', onSheetChange);
+    });
+    $('birthSave').addEventListener('click', function () {
+      pendingBirth = birthFromSelects('s');
+      applyBirth(pendingBirth, true);
+      closeBirthSheet();
+      if (state.birth && state.days[todayKey] && state.days[todayKey].b !== state.birth) {
+        setTimeout(function () {
+          var rw = $('btnRework');
+          if (!rw.hidden) toast('아래 ‘생년월일 적용해서 다시 보기’를 눌러 보세요');
+        }, 400);
+      }
+    });
+    $('birthClear').addEventListener('click', function () {
+      pendingBirth = '';
+      setSelects('s', '');
+      applyBirth('', true);
+      $('sheetHint').textContent = '비워 두면 기본 운세로 볼 수 있어요';
+    });
+
     document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape' && !shelf.hidden) closeShelf();
+      if (e.key !== 'Escape') return;
+      if (!shelf.hidden) closeShelf();
+      if (!birthSheet.hidden) closeBirthSheet();
     });
 
     /* 자정이 지나면 새 쿠키 */
