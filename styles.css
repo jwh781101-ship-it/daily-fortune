@@ -236,7 +236,7 @@ body::before{
 
 /* ── 종이쪽지: 틈에서 솟아올라 펼쳐짐 ─────────────── */
 .ck-note{
-  position:absolute;left:54%;top:62%;width:23%;height:34%;
+  position:absolute;left:54%;top:62%;width:17%;height:40%;
   z-index:4;pointer-events:none;
   transform:translate(-50%,-100%) scaleY(.03);
   transform-origin:50% 100%;
@@ -247,7 +247,12 @@ body::before{
   border-radius:3px 3px 2px 2px;
   background:linear-gradient(180deg,#fff 0%,#FFFCF1 58%,#FFF2D2 100%);
   box-shadow:0 0 0 1px rgba(46,36,23,.16), 0 7px 14px rgba(46,36,23,.16);
-  display:grid;place-items:end center;padding-bottom:7px;
+  display:grid;place-items:end center;padding-bottom:6px;
+}
+.ck-note .note-strip::after{
+  content:"";position:absolute;inset:0;border-radius:inherit;
+  background:linear-gradient(180deg,rgba(46,36,23,0) 62%,rgba(46,36,23,.07) 100%);
+  pointer-events:none;
 }
 .strip-seal{
   width:22px;height:22px;border-radius:50%;
