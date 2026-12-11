@@ -272,13 +272,13 @@ body::before{
 }
 .slip-date{font-size:11px;color:var(--ink-3);font-weight:500}
 .slip-title{
-  font-family:var(--pop);font-weight:400;
+  font-family:var(--pop);font-weight:400;word-break:keep-all;
   font-size:clamp(27px,7.8vw,34px);line-height:1.24;margin:0 0 8px;
   color:var(--ink);
 }
 .stars{display:flex;gap:2px;font-size:17px;color:var(--orange);line-height:1;letter-spacing:.02em}
 .stars .off{color:#E7DCC8}
-.slip-text{margin:9px 0 0;padding-right:30px;font-size:14.5px;line-height:1.75;color:var(--ink-2)}
+.slip-text{margin:9px 0 0;padding-right:30px;font-size:14.5px;line-height:1.75;color:var(--ink-2);word-break:keep-all}
 .slip-seal{
   position:absolute;right:13px;bottom:12px;
   width:38px;height:38px;border-radius:50%;
@@ -316,7 +316,7 @@ body::before{
 .birth-empty .be-txt b{color:var(--orange-2)}
 .bl-row{margin:0;display:flex;flex-direction:column;gap:1px}
 .bl-row b{font-family:var(--pop);font-weight:400;font-size:14.5px;color:var(--orange-2)}
-.bl-row span{font-size:13px;color:var(--ink-2);line-height:1.6}
+.bl-row span{font-size:13px;color:var(--ink-2);line-height:1.6;word-break:keep-all}
 .birth-edit{margin-top:9px;text-align:center}
 .mini-btn{
   appearance:none;font-family:var(--sans);font-weight:700;font-size:12px;
@@ -344,7 +344,7 @@ body::before{
 .c-work .cat-ico{background:#CFE6FF}
 .c-health .cat-ico{background:#CFF5E4}
 .cat b{display:block;font-size:11px;letter-spacing:.04em;color:var(--ink-3);font-weight:700}
-.cat p{margin:1px 0 0;font-size:13.5px;line-height:1.6;color:var(--ink-2)}
+.cat p{margin:1px 0 0;font-size:13.5px;line-height:1.6;color:var(--ink-2);word-break:keep-all}
 
 .quote-block .quote{
   position:relative;
@@ -366,7 +366,7 @@ body::before{
 .quote blockquote{margin:0}
 .quote blockquote p{
   font-family:var(--pop);font-weight:400;font-size:17px;line-height:1.55;color:#3A2A12;
-  margin:0;letter-spacing:0;
+  margin:0;letter-spacing:0;word-break:keep-all;
 }
 .quote blockquote p::before{content:"“"}
 .quote blockquote p::after{content:"”"}
@@ -405,7 +405,8 @@ body::before{
   flex:1 1 auto;
 }
 .btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
-.btn.primary{background:var(--butter-2);flex:1 1 100%}
+.btn.primary{background:var(--butter-2)}
+.actions .btn.primary{flex:1 1 100%}
 .btn.primary:hover{background:#FFDC6A}
 .btn.coral{background:var(--coral);color:#FFF7F9}
 .btn.sweet{
@@ -481,6 +482,8 @@ body::before{
 .sheet-fields{margin:2px 0 4px}
 .sheet-hint{font-size:11px;color:var(--ink-3);text-align:center;margin:8px 0 0}
 .sheet-actions{display:flex;gap:9px;margin-top:16px;align-items:center}
+.sheet-actions .btn{flex:1 1 auto}
+.sheet-actions .btn.ghost{flex:0 0 auto;padding:11px 10px}
 .shelf-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 .shelf-item{border:2.5px solid var(--ink);border-radius:16px;background:#fff;overflow:hidden;box-shadow:0 3px 0 rgba(46,36,23,.12)}
 .shelf-row{

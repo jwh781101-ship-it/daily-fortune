@@ -54,7 +54,7 @@
   }
   function shortLabel(key) {
     var p = key.split('-');
-    var wd = '일월화목금토'[new Date(Date.UTC(+p[0], +p[1] - 1, +p[2])).getUTCDay()];
+    var wd = '일월화수목금토'[new Date(Date.UTC(+p[0], +p[1] - 1, +p[2])).getUTCDay()];
     return p[0] + '.' + p[1] + '.' + p[2] + ' (' + wd + ')';
   }
   function msToMidnight() {
@@ -488,6 +488,7 @@
 
     if (reduceMotion()) {
       showResult(rec, false);
+      opening = false;
       setTimeout(function () { if (state.sound) playFanfare(); }, 120);
       return;
     }
@@ -508,6 +509,7 @@
     setTimeout(function () {
       showResult(rec, true);
       playFanfare();
+      opening = false;
     }, 1440);
   }
 
