@@ -8,10 +8,18 @@
 <style>
   html,body{margin:0;height:100%;background:#101010}
   body{display:grid;place-items:center}
-  .phone{width:390px;height:844px;border:0;background:#fff;display:block}
+  .phone{width:390px;height:844px;border:0;background:#fff;display:block;grid-area:1/1}
 </style>
 </head>
 <body>
-<iframe class="phone" id="phone" src="./?v=5" title="390×844 미리보기"></iframe>
+<script>
+  var q = new URLSearchParams(location.search);
+  var f = document.createElement('iframe');
+  f.className = 'phone';
+  f.title = '390×844 미리보기';
+  f.src = './?v=5';
+  if (q.get('fresh')) f.setAttribute('sandbox', 'allow-scripts allow-forms allow-modals');
+  document.body.appendChild(f);
+</script>
 </body>
 </html>
