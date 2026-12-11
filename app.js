@@ -451,7 +451,13 @@
   function updateRework() {
     var rec = state.days[todayKey];
     var differ = !!(rec && (rec.b || '') !== (state.birth || ''));
-    $('btnRework').hidden = !differ;
+    var btn = $('btnRework');
+    btn.hidden = !differ;
+    if (differ) {
+      btn.textContent = state.birth
+        ? '🎂 생년월일 적용해서 다시 보기'
+        : '🎂 생년월일 없이 오늘 운세 다시 보기';
+    }
   }
 
   function showResult(rec, animate) {
