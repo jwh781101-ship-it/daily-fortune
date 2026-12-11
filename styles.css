@@ -203,9 +203,9 @@ body::before{
 
 /* 깨지는 순간의 빛 번짐 */
 .ck-flash{
-  position:absolute;left:54%;top:52%;width:78%;aspect-ratio:1;
+  position:absolute;left:54%;top:52%;width:66%;aspect-ratio:1;
   transform:translate(-50%,-50%) scale(.35);
-  background:radial-gradient(circle,rgba(255,255,255,.95) 0%,rgba(255,238,178,.62) 38%,rgba(255,214,120,0) 68%);
+  background:radial-gradient(circle,rgba(255,253,240,.86) 0%,rgba(255,238,178,.52) 40%,rgba(255,214,120,0) 70%);
   opacity:0;pointer-events:none;z-index:3;filter:blur(2px);
 }
 .cookie-btn.is-cracked .ck-flash{animation:crackFlash .36s ease-out both}
