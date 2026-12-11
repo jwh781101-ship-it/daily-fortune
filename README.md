@@ -4,31 +4,36 @@
 빌드 도구 없이 정적 파일만으로 동작하며, GitHub Pages에서 바로 서비스됩니다.
 
 - 라이브: https://jwh781101-ship-it.github.io/daily-fortune/
-- 모바일 우선(390×844) · PC에서는 중앙 정렬된 종이 카드 형태
-- 가입·로그인·서버 저장 없음 — 결과는 브라우저(localStorage)에만 저장
+- 모바일 우선(390×844) · PC에서는 중앙 정렬된 카드 형태
+- 가입·로그인·서버 저장 없음 — 결과·생년월일·설정은 브라우저(localStorage)에만 저장
 
 ## 주요 기능
 
 | 기능 | 설명 |
 | --- | --- |
-| 포춘쿠키 인터랙션 | 황금빛 쿠키를 누르면 흔들리며 반으로 갈라지고, 안에서 운세 쪽지가 펼쳐집니다 (SVG + CSS, `prefers-reduced-motion` 대응) |
+| 깨발랄 팝 디자인 | 버터 옐로우·탠저린·코랄·민트·스카이 팔레트, 굵은 다크 브라운 테두리와 스티커 그림자, `Jua` + `Noto Sans KR` 서체, SVG 쿠키 표정·반짝이 |
+| 포춘쿠키 인터랙션 | 쿠키를 누르면 흔들리며 반으로 갈라지고, **콘페티(종이조각)가 Canvas로 팡 터지며** 운세 쪽지가 펼쳐집니다 (`prefers-reduced-motion` 대응) |
+| 효과음 | Web Audio API로 만든 **바삭! 크런치 + 결과 팡파르**. 첫 터치에서 `AudioContext`를 깨우고(제스처 안에서 `resume`) 바로 재생. 우측 상단 🔊/🔇 토글로 끄고 켜며 설정은 저장됩니다 |
+| 생년월일 맞춤 | 출생연도·월·일을 넣으면 **12간지 띠 + 별자리** 배지가 표시되고, `hash(날짜|생년월일|uid)` 시드로 맞춤 운세·명언이 나옵니다. 입력하지 않아도 모든 기능 사용 가능 |
+| 다시 보기 | 오늘 이미 깼는데 생년월일을 새로 넣거나 바꾸면 ‘생년월일 적용해서 다시 보기’ 버튼으로 그날의 맞춤 쪽지를 새로 뽑습니다 |
 | 하루 1회 | 한국 시간(KST) 0시에 새 쿠키. 같은 날 다시 열면 같은 쪽지, 남은 시간 카운트다운 표시 |
 | 오늘의 운세 | 종합 운세 120종 + 재물·연애/대인·일/공부·건강 한 줄씩 |
 | 오늘의 명언 | 명언 122종 + 출처 + 한 줄 코멘트 |
 | 행운 포인트 | 행운의 색 24종 · 행운의 숫자 · 오늘의 한 행동 39종 |
-| 공유 | Canvas로 1080×1350 PNG 카드 생성 → 저장 / Web Share |
+| 공유 | Canvas로 1080×1350 PNG 카드 생성(팝 스타일) → 저장 / Web Share |
 | 보관함 | 최근 30일 쪽지를 기기에 보관, 펼쳐서 다시 보기 |
 | 기본기 | `manifest.webmanifest`, 아이콘(192/512/maskable), OG 메타, `privacy.html`, `404.html`, `robots.txt`, `sitemap.xml`, FAQ |
 
 ## 파일 구조
 
 ```
-index.html            화면 (닫힌 쿠키 · 결과 · FAQ · 보관함)
-styles.css            전체 스타일 (골드/크림 · 종이 질감)
-app.js                날짜 계산·시드 난수·저장·애니메이션·보관함·공유
-card.js               1080×1350 포춘 카드 PNG 렌더러 (Canvas)
+index.html            화면 (닫힌 쿠키 · 생년월일 · 결과 · FAQ · 보관함 · 생년월일 시트)
+styles.css            전체 스타일 (팝/스티커 · 버터·코랄·민트·스카이)
+app.js                날짜 계산·시드 난수·저장·효과음·콘페티·생년월일·보관함·공유
+card.js               1080×1350 포춘 카드 PNG 렌더러 (Canvas, Jua)
 data/fortunes.js      운세 120종 + 항목별 한 줄 + 행운 색/행동
 data/quotes.js        명언 122종 + 출처 + 코멘트
+data/birth.js         12간지 띠 12종 + 별자리 12종 (배지·맞춤 한마디)
 privacy.html          개인정보처리방침
 manifest.webmanifest  PWA 매니페스트
 icon-*.png            앱 아이콘 / og-image.jpg  OG 이미지
@@ -37,14 +42,16 @@ icon-*.png            앱 아이콘 / og-image.jpg  OG 이미지
 ## 동작 방식
 
 - **날짜**: `Intl.DateTimeFormat`의 `Asia/Seoul` 기준으로 `YYYY-MM-DD` 키를 만듭니다. 한국은 서머타임이 없어 자정 계산은 `UTC+9` 고정 오프셋으로 처리합니다.
-- **결과 고정**: 기기마다 무작위 `uid`를 만들고 `hash(날짜|uid)` 시드로 항목을 뽑습니다. 같은 날 같은 기기에서는 항상 같은 결과가 나오고, 기기가 다르면 다른 결과가 나옵니다.
-- **저장**: `localStorage`의 `dailyFortune.v2`에 `{uid, sound, days:{날짜: {fi, qi, ci, ai, mi, li, wi, hi, num, t}}}` 형태로 저장합니다. 최근 30일만 남기고 자동 정리합니다.
-- **공유 카드**: 웹폰트(Gowun Batang) 로드를 기다린 뒤 Canvas에 그립니다. iOS에서는 `navigator.share`로 공유 시트를 열어 "이미지 저장"을 선택할 수 있습니다.
+- **결과 고정**: 기기마다 무작위 `uid`를 만들고 `hash(날짜|생년월일|uid)` 시드로 항목을 뽑습니다. 같은 날 같은 기기·같은 생년월일이면 항상 같은 결과가 나오고, 기기나 생년월일이 다르면 다른 결과가 나옵니다.
+- **저장**: `localStorage`의 `dailyFortune.v2`에 `{uid, sound, birth, days:{날짜: {fi, qi, ci, ai, mi, li, wi, hi, num, b, zl, sl, t}}}` 형태로 저장합니다. 최근 30일만 남기고 자동 정리합니다.
+- **효과음**: `click` 제스처 안에서 `AudioContext`를 생성·`resume`하고, 노이즈 버스트(크런치)와 오실레이터(팡파르)를 예약합니다. 소리를 끄면 오디오 노드를 만들지 않습니다.
+- **생년월일**: 띠는 `(연도-1900) % 12`, 별자리는 월·일 구간으로 계산합니다. 서버로 보내지 않고 기기에만 저장합니다.
+- **공유 카드**: 웹폰트(Jua, Noto Sans KR) 로드를 기다린 뒤 Canvas에 그립니다. iOS에서는 `navigator.share`로 공유 시트를 열어 "이미지 저장"을 선택할 수 있습니다.
 
 ## 콘텐츠 수정
 
-`data/fortunes.js`, `data/quotes.js`의 배열에 항목을 추가하면 됩니다.
-항목 수가 바뀌어도 이미 저장된 기록은 인덱스로 보관되므로 과거 쪽지가 깨질 수 있습니다. 큰 변경 시 `localStorage` 키의 버전(`daily-fortune.v2` → `v3`)을 올려 초기화하는 편이 안전합니다.
+`data/fortunes.js`, `data/quotes.js`, `data/birth.js`의 배열에 항목을 추가하면 됩니다.
+항목 수가 바뀌어도 이미 저장된 기록은 인덱스로 보관되므로 과거 쪽지가 깨질 수 있습니다. 큰 변경 시 `localStorage` 키의 버전(`dailyFortune.v2` → `v3`)을 올려 초기화하는 편이 안전합니다.
 
 ## 로컬 실행
 
@@ -58,6 +65,7 @@ python3 -m http.server 8765      # http://127.0.0.1:8765
 ## 배포
 
 `main` 브랜치 루트(`/`)를 GitHub Pages 소스로 사용합니다. 별도 빌드 단계가 없습니다.
+정적 자산은 캐시를 피하려고 `styles.css?v=`, `app.js?v=` 처럼 버전 쿼리를 붙입니다. **수정 후에는 `index.html`·`privacy.html`·`404.html`의 `?v=` 숫자를 함께 올려 주세요.**
 
 ```bash
 git add -A && git commit -m "..." && git push

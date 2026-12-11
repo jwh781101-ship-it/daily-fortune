@@ -6,7 +6,7 @@
   var POP = '"Jua","Noto Sans KR","Apple SD Gothic Neo",sans-serif';
   var SANS = '"Noto Sans KR","Pretendard","Apple SD Gothic Neo","Malgun Gothic","Noto Sans CJK KR",system-ui,sans-serif';
   var INK = '#2E2417';
-  var INK2 = '#5C4B36';
+  var INK2 = '#43331F';
   var INK3 = '#8E7C64';
   var BUTTER = '#FFD23F';
 
