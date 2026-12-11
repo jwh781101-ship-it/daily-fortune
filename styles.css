@@ -236,7 +236,7 @@ body::before{
 
 /* ── 종이쪽지: 틈에서 솟아올라 펼쳐짐 ─────────────── */
 .ck-note{
-  position:absolute;left:54%;top:62%;width:17%;height:40%;
+  position:absolute;left:54%;top:62%;width:17%;height:38%;
   z-index:4;pointer-events:none;
   transform:translate(-50%,-100%) scaleY(.03);
   transform-origin:50% 100%;
@@ -269,10 +269,18 @@ body::before{
 }
 .fp{
   position:absolute;top:0;height:100%;width:50%;
-  background:linear-gradient(180deg,#FFFFFF 0%,#FFFCF2 58%,#FFF3D6 100%);
-  box-shadow:0 0 0 1px rgba(46,36,23,.18), 0 10px 20px rgba(46,36,23,.20);
-  border-radius:3px;
+  background:
+    linear-gradient(180deg,rgba(255,255,255,.9),rgba(255,252,242,.9)),
+    repeating-linear-gradient(180deg,#FFF7E4 0 14px,#FFFCF2 14px 28px);
+  box-shadow:0 0 0 1px rgba(46,36,23,.18);
+  border-radius:3px 3px 3px 3px;
 }
+.ck-note::after{
+  content:"";position:absolute;inset:0;border-radius:3px;pointer-events:none;
+  box-shadow:0 14px 26px rgba(46,36,23,.24), 0 3px 6px rgba(46,36,23,.14);
+  opacity:0;transition:opacity .2s ease;
+}
+.cookie-btn.is-unfold .ck-note::after{opacity:1}
 .fp-l{left:0;transform-origin:100% 50%;transform:rotateY(-88deg)}
 .fp-r{left:50%;transform-origin:0% 50%;transform:rotateY(88deg)}
 .note-face{
@@ -306,9 +314,9 @@ body::before{
 .cookie-btn.is-cracked .note-strip{animation:none}
 /* 2단계: 좌우로 스르륵 펼쳐짐 */
 .cookie-btn.is-unfold .ck-note{
-  width:68%;
-  transform:translate(-50%,-102%) scaleY(1);
-  transition:width .44s cubic-bezier(.2,.9,.24,1.04), transform .44s cubic-bezier(.2,.9,.24,1.04);
+  width:64%;
+  transform:translate(-50%,-107%) scaleY(1);
+  transition:width .46s cubic-bezier(.2,.9,.24,1.04), transform .46s cubic-bezier(.2,.9,.24,1.04);
 }
 .cookie-btn.is-unfold .note-strip{opacity:0;transition:opacity .14s linear}
 .cookie-btn.is-unfold .note-card{

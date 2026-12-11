@@ -540,19 +540,19 @@
     setTimeout(function () {
       cookieBtn.classList.add('is-unfold');
       playPaper();
-    }, 690);
+    }, 680);
 
     /* 4) 쪽지가 떠오르며 결과 화면으로 */
     setTimeout(function () {
       cookieBtn.classList.add('is-flying');
       hero.classList.add('is-leaving');
-    }, 1080);
+    }, 1250);
 
     setTimeout(function () {
       showResult(rec, true);
       playFanfare();
       opening = false;
-    }, 1180);
+    }, 1370);
   }
 
   /* ── 남은 시간 ──────────────────────────────────── */
