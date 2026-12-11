@@ -198,8 +198,8 @@ body::before{
 /* 바삭! 갈라지며 양옆으로 벌어짐 */
 .cookie-btn.is-cracked .ck-whole{opacity:0;animation:none}
 .cookie-btn.is-cracked .ck-halves{opacity:1}
-.cookie-btn.is-cracked .ck-l{transform:translate(-15%,2.2%) rotate(-7.5deg)}
-.cookie-btn.is-cracked .ck-r{transform:translate(15%,2.2%) rotate(7.5deg)}
+.cookie-btn.is-cracked .ck-l{transform:translate(-8%,1.6%) rotate(6deg)}
+.cookie-btn.is-cracked .ck-r{transform:translate(8%,1.6%) rotate(-6deg)}
 
 /* 깨지는 순간의 빛 번짐 */
 .ck-flash{
@@ -236,23 +236,24 @@ body::before{
 
 /* ── 종이쪽지: 틈에서 솟아올라 펼쳐짐 ─────────────── */
 .ck-note{
-  position:absolute;left:54%;top:62%;width:68%;aspect-ratio:1.62;
+  position:absolute;left:54%;top:62%;width:23%;height:34%;
   z-index:4;pointer-events:none;
-  transform:translate(-50%,-100%) scale(.34,.03);
+  transform:translate(-50%,-100%) scaleY(.03);
   transform-origin:50% 100%;
   opacity:0;
 }
 .ck-note .note-strip{
-  position:absolute;left:50%;bottom:0;width:100%;height:100%;
-  transform:translateX(-50%);
-  border-radius:4px 4px 2px 2px;
-  background:linear-gradient(180deg,#fff 0%,#FFFCF0 62%,#FFF1CE 100%);
-  box-shadow:0 0 0 1px rgba(46,36,23,.20), 0 2px 3px rgba(46,36,23,.18), 0 14px 22px rgba(46,36,23,.22);
-  display:grid;place-items:end center;padding-bottom:8%;
+  position:absolute;inset:0;
+  border-radius:3px 3px 2px 2px;
+  background:linear-gradient(180deg,#fff 0%,#FFFCF1 58%,#FFF2D2 100%);
+  box-shadow:0 0 0 1px rgba(46,36,23,.16), 0 7px 14px rgba(46,36,23,.16);
+  display:grid;place-items:end center;padding-bottom:7px;
 }
-.note-strip b{
-  font-family:var(--pop);font-weight:400;font-size:clamp(13px,4.4vw,17px);
-  color:#D8446A;opacity:.9;
+.strip-seal{
+  width:22px;height:22px;border-radius:50%;
+  background:var(--coral);border:2px solid var(--ink);color:#FFF6F8;
+  font-family:var(--pop);font-weight:400;font-size:10px;font-style:normal;
+  display:grid;place-items:center;box-shadow:0 2px 0 rgba(46,36,23,.5);
 }
 .note-card{
   position:absolute;inset:0;
@@ -294,14 +295,15 @@ body::before{
 /* 1단계: 틈에서 솟아오름 */
 .cookie-btn.is-cracked .ck-note{
   opacity:1;
-  transform:translate(-50%,-100%) scale(.34,1);
-  transition:transform .38s cubic-bezier(.16,.86,.24,1.06) .06s, opacity .14s ease;
+  transform:translate(-50%,-100%) scaleY(1);
+  transition:transform .36s cubic-bezier(.16,.86,.24,1.06) .06s, opacity .14s ease;
 }
 .cookie-btn.is-cracked .note-strip{animation:none}
 /* 2단계: 좌우로 스르륵 펼쳐짐 */
 .cookie-btn.is-unfold .ck-note{
-  transform:translate(-50%,-104%) scale(1,1);
-  transition:transform .46s cubic-bezier(.2,.9,.24,1.04);
+  width:68%;
+  transform:translate(-50%,-102%) scaleY(1);
+  transition:width .44s cubic-bezier(.2,.9,.24,1.04), transform .44s cubic-bezier(.2,.9,.24,1.04);
 }
 .cookie-btn.is-unfold .note-strip{opacity:0;transition:opacity .14s linear}
 .cookie-btn.is-unfold .note-card{
@@ -313,7 +315,7 @@ body::before{
 .cookie-btn.is-unfold .note-face{opacity:1;transition:opacity .3s ease .16s}
 /* 3단계: 결과 화면으로 넘어가며 사라짐 */
 .cookie-btn.is-flying .ck-note{
-  opacity:0;transform:translate(-50%,-118%) scale(1.16,1.16);
+  opacity:0;transform:translate(-50%,-116%) scale(1.12);
   transition:opacity .3s ease, transform .42s cubic-bezier(.3,0,.6,1);
 }
 
