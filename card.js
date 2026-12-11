@@ -134,7 +134,7 @@
     } while (tSize > 44);
     var tH = tLines.length * tSize * 1.16;
 
-    x.font = '400 31px ' + SANS;
+    x.font = '500 31px ' + SANS;
     var bLines = wrapText(x, v.text, 780);
     if (bLines.length > 4) { bLines = bLines.slice(0, 4); bLines[3] = bLines[3].slice(0, -1) + '…'; }
     var bH = bLines.length * 46;
@@ -198,7 +198,7 @@
 
       { h: bH, draw: function (y) {
           x.fillStyle = INK2;
-          x.font = '400 31px ' + SANS;
+          x.font = '500 31px ' + SANS;
           bLines.forEach(function (ln, idx) { x.fillText(ln, W / 2, y + 30 + idx * 46); });
         } },
 
@@ -282,6 +282,7 @@
     var fonts = (document.fonts && document.fonts.load) ? Promise.all([
       document.fonts.load('400 60px "Jua"', '오늘의 포춘쿠키'),
       document.fonts.load('400 31px "Noto Sans KR"', '오늘의 운세'),
+      document.fonts.load('500 31px "Noto Sans KR"', '오늘의 운세'),
       document.fonts.load('700 24px "Noto Sans KR"', '행운의 색'),
       document.fonts.load('500 24px "Noto Sans KR"', '2026년 12월 11일')
     ]).catch(function () {}) : Promise.resolve();
