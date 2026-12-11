@@ -311,7 +311,7 @@ body::before{
   transform:translate(-50%,-100%) scaleY(1);
   transition:transform .36s cubic-bezier(.16,.86,.24,1.06) .06s, opacity .14s ease;
 }
-.cookie-btn.is-cracked .note-strip{animation:none}
+.cookie-btn.is-cracked .note-strip{animation:none;transform:rotate(-1.8deg)}
 /* 2단계: 좌우로 스르륵 펼쳐짐 */
 .cookie-btn.is-unfold .ck-note{
   width:64%;
