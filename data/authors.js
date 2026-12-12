@@ -65,4 +65,4 @@ window.AUTHORS = { "맹자": { "img": "assets/people/p01.jpg", "wiki": "https://
 "빅토르 프랑클": { "img": "assets/people/p62.jpg", "wiki": "https://en.wikipedia.org/wiki/Viktor_Frankl", "en": "Viktor Frankl" },
 "제갈량": { "img": "assets/people/p63.jpg", "wiki": "https://en.wikipedia.org/wiki/Zhuge_Liang", "en": "Zhuge Liang" }
 };
-window.AUTHOR_EMBLEM = {"한국 속담":"📜","격언":"💡","라틴 격언":"🏛️","라틴 속담":"🏛️","영국 속담":"🫖","《대학》":"📖","뮤지컬 《레 미제라블》":"🎭"};
+window.AUTHOR_EMBLEM = {"《권학문》":"📚","한국 속담":"📜","격언":"💡","라틴 격언":"🏛️","라틴 속담":"🏛️","영국 속담":"🫖","《대학》":"📖","뮤지컬 《레 미제라블》":"🎭"};
