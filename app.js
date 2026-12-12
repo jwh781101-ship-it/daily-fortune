@@ -199,7 +199,27 @@
   }
 
   /* ── 소리 ───────────────────────────────────────── */
-  var ac = null, master = null, primed = false;
+  var ac = null, master = null, primed = false, silentEl = null;
+  var SILENT_WAV = 'data:audio/wav;base64,UklGRsQPAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YaAPAACAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICA';
+
+  /* iOS는 벨소리 스위치(무음 모드)가 켜져 있으면 웹 오디오가 꺼져요.
+     '재생' 오디오 세션으로 바꾸고, 소리 없는 오디오를 한 번 재생해 무음 모드에서도 들리게 합니다. */
+  function mediaUnlock() {
+    try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) {}
+    try {
+      if (!silentEl) {
+        silentEl = document.createElement('audio');
+        silentEl.setAttribute('playsinline', '');
+        silentEl.setAttribute('aria-hidden', 'true');
+        silentEl.loop = true;
+        silentEl.src = SILENT_WAV;
+      }
+      if (silentEl.paused) {
+        var pr = silentEl.play();
+        if (pr && pr.catch) pr.catch(function () {});
+      }
+    } catch (e) {}
+  }
 
   function unlockAudio() {
     try {
@@ -208,13 +228,29 @@
       if (!ac) {
         ac = new AC();
         master = ac.createGain();
-        master.gain.value = 0.85;
-        master.connect(ac.destination);
+        master.gain.value = 1.6;
+        var comp = ac.createDynamicsCompressor();
+        comp.threshold.value = -14; comp.knee.value = 12; comp.ratio.value = 6;
+        comp.attack.value = 0.003; comp.release.value = 0.2;
+        master.connect(comp); comp.connect(ac.destination);
       }
-      if (ac.state === 'suspended') { try { ac.resume(); } catch (e) {} }
+      if (ac.state !== 'running') {
+        try { var p = ac.resume(); if (p && p.catch) p.catch(function () {}); } catch (e) {}
+      }
+      mediaUnlock();
       return ac;
     } catch (e) { return null; }
   }
+  /* 화면을 누를 때마다 오디오가 멈춰 있으면 다시 깨웁니다(iOS 'interrupted' 대비) */
+  ['pointerdown', 'touchend', 'click'].forEach(function (ev) {
+    window.addEventListener(ev, function () {
+      if (state && state.sound && ac && ac.state !== 'running') unlockAudio();
+    }, { passive: true });
+  });
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden) { try { if (silentEl) silentEl.pause(); } catch (e) {} }
+    else if (state && state.sound && ac) unlockAudio();
+  });
   function primeAudio() {
     if (primed || !state || !state.sound) return;
     var a = unlockAudio();
@@ -238,34 +274,35 @@
   function playCrack() {
     if (!state.sound) return;
     var a = unlockAudio(); if (!a) return;
-    var t0 = a.currentTime + 0.005;
-    /* 바삭! 여러 번 부서지는 소리 */
+    var t0 = a.currentTime + 0.01;
+    /* 바삭! 여러 번 부서지는 소리 (폰 스피커에서도 들리도록 중고음 위주로 크게) */
     var bursts = [
-      [0.000, 0.075, 2500, 0.30],
-      [0.055, 0.060, 3300, 0.22],
-      [0.115, 0.050, 1750, 0.16],
-      [0.170, 0.036, 4200, 0.10]
+      [0.000, 0.090, 2200, 0.95],
+      [0.050, 0.075, 3200, 0.75],
+      [0.105, 0.065, 1500, 0.60],
+      [0.160, 0.050, 4300, 0.45],
+      [0.215, 0.040, 2800, 0.30]
     ];
     bursts.forEach(function (b) {
       var src = a.createBufferSource(); src.buffer = noiseBuffer(a, b[1]);
       var bp = a.createBiquadFilter(); bp.type = 'bandpass';
-      bp.frequency.value = b[2]; bp.Q.value = 1.2;
+      bp.frequency.value = b[2]; bp.Q.value = 0.9;
       var g = a.createGain();
       var st = t0 + b[0];
       g.gain.setValueAtTime(0.0001, st);
-      g.gain.linearRampToValueAtTime(b[3], st + 0.004);
+      g.gain.linearRampToValueAtTime(b[3], st + 0.003);
       g.gain.exponentialRampToValueAtTime(0.0001, st + b[1]);
       src.connect(bp); bp.connect(g); g.connect(master);
       src.start(st); src.stop(st + b[1] + 0.02);
     });
-    /* 톡! 낮은 울림 */
+    /* 톡! 몸통 울림 (스피커에서 들리게 400Hz대부터 내려와요) */
     var o = a.createOscillator(), g2 = a.createGain();
-    o.type = 'sine';
-    o.frequency.setValueAtTime(190, t0);
-    o.frequency.exponentialRampToValueAtTime(72, t0 + 0.13);
-    g2.gain.setValueAtTime(0.26, t0);
-    g2.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.17);
-    o.connect(g2); g2.connect(master); o.start(t0); o.stop(t0 + 0.19);
+    o.type = 'triangle';
+    o.frequency.setValueAtTime(420, t0);
+    o.frequency.exponentialRampToValueAtTime(110, t0 + 0.12);
+    g2.gain.setValueAtTime(0.7, t0);
+    g2.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.16);
+    o.connect(g2); g2.connect(master); o.start(t0); o.stop(t0 + 0.18);
   }
   function playFanfare() {
     if (!state.sound) return;
@@ -436,13 +473,72 @@
     $('resQuote').textContent = v.quote;
     $('resAuthor').textContent = v.author ? '— ' + v.author : '';
     $('resNote').textContent = v.note;
+    paintWho(v.author);
     $('resColor').textContent = v.colorName;
     $('resSwatch').style.background = v.colorHex;
     $('resNumber').textContent = v.number;
     $('resAction').textContent = v.action;
     document.title = v.title + ' · 오늘의 포춘쿠키';
     paintBirthBlock(rec);
+    paintMusic(rec, v);
     return v;
+  }
+
+  /* ── 명언 인물 사진 ─────────────────────────────── */
+  function paintWho(author) {
+    var box = $('resWho'), credit = $('whoCredit');
+    if (!box) return;
+    var key = String(author || '').split(',')[0].trim();
+    var P = (window.AUTHORS || {})[key];
+    var E = (window.AUTHOR_EMBLEM || {})[key];
+    var frame = box.querySelector('.who-frame');
+    var img = $('resWhoImg');
+    if (!key || (!P && !E)) { box.hidden = true; credit.hidden = true; return; }
+    box.hidden = false;
+    $('resWhoName').textContent = key.replace(/[《》]/g, '');
+    if (P) {
+      frame.classList.remove('emblem');
+      img.onerror = function () { frame.classList.add('emblem'); $('resWhoEmblem').textContent = '💬'; credit.hidden = true; };
+      img.src = './' + P.img;
+      img.alt = key + ' 사진';
+      box.href = P.wiki || '#';
+      box.removeAttribute('aria-disabled');
+      credit.hidden = false;
+    } else {
+      frame.classList.add('emblem');
+      $('resWhoEmblem').textContent = E;
+      img.removeAttribute('src');
+      box.removeAttribute('href');
+      box.setAttribute('aria-disabled', 'true');
+      credit.hidden = true;
+    }
+  }
+
+  /* ── 오늘의 추천 음악 ───────────────────────────── */
+  var musicShift = 0;
+  function moodOf(stars) { return stars >= 5 ? 'up' : stars === 4 ? 'bright' : stars === 3 ? 'calm' : 'comfort'; }
+  function songURL(s) {
+    return s.id ? 'https://www.youtube.com/watch?v=' + s.id
+      : 'https://www.youtube.com/results?search_query=' + encodeURIComponent(s.a + ' ' + s.t);
+  }
+  function songHTML(s, tagText, cls) {
+    var thumb = s.id
+      ? '<img src="https://i.ytimg.com/vi/' + s.id + '/mqdefault.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">'
+      : '';
+    return '<a class="song" href="' + songURL(s) + '" target="_blank" rel="noopener">' +
+      '<span class="song-thumb">🎵' + thumb + '<i>▶ YouTube</i></span>' +
+      '<span class="song-info"><span class="song-tag ' + cls + '">' + tagText + '</span>' +
+      '<b>' + esc(s.t) + '</b><em>' + esc(s.a) + '</em><span class="song-go">▶ 유튜브에서 듣기</span></span></a>';
+  }
+  function paintMusic(rec, v) {
+    var grid = $('musicGrid');
+    if (!grid || !window.MUSIC) return;
+    var mood = moodOf(v.stars), M = window.MUSIC[mood], info = (window.MUSIC_MOOD || {})[mood] || {};
+    var base = hashStr(rec.d + '|' + rec.fi + '|' + (rec.b || '') + '|music');
+    var k = M.k[(base + musicShift) % M.k.length];
+    var p = M.p[(Math.floor(base / 7) + musicShift) % M.p.length];
+    $('musicWhy').textContent = '「' + v.title + '」 ' + v.stars + '점 · ' + (info.icon || '') + ' ' + (info.name || '') + ' — ' + (info.why || '');
+    grid.innerHTML = songHTML(k, '🇰🇷 K-POP', 'k') + songHTML(p, '🌎 POP', 'p');
   }
 
   function paintBirthBlock(rec) {
@@ -501,6 +597,16 @@
     window.scrollTo(0, 0);
   }
 
+  /* 구형 iOS(무음 스위치를 코드로 못 푸는 버전)에서만 한 번 알려 줘요 */
+  function soundHint() {
+    try {
+      if (!state.sound || !isIOS() || navigator.audioSession) return;
+      if (localStorage.getItem('df_sound_hint')) return;
+      localStorage.setItem('df_sound_hint', '1');
+      setTimeout(function () { toast('소리가 안 들리면 아이폰 옆면 무음 스위치를 확인해 주세요'); }, 900);
+    } catch (e) {}
+  }
+
   /* ── 쿠키 깨뜨리기 ──────────────────────────────── */
   function crack() {
     if (opening) return;
@@ -532,6 +638,7 @@
       cookieBtn.classList.remove('is-shaking');
       cookieBtn.classList.add('is-cracked');
       playCrack();
+      soundHint();
       confettiBurst();
       if (navigator.vibrate) { try { navigator.vibrate([14, 38, 22]); } catch (e) {} }
     }, 300);
@@ -665,12 +772,14 @@
     optionList($(pre + 'Day'), 1, 31, '일', '일');
   }
   function syncDays(pre) {
+    /* 일 목록은 항상 1~31일을 모두 보여 주고, 없는 날짜(예: 4월 31일)는 그 달의 마지막 날로 맞춰요 */
     var dayEl = $(pre + 'Day');
-    var cur = dayEl.value;
+    if (!dayEl.options.length || dayEl.options.length < 32) optionList(dayEl, 1, 31, '일', '일');
     var max = daysInMonth(+($(pre + 'Year').value) || 2000, +($(pre + 'Month').value) || 0);
-    var keep = cur && +cur <= max ? String(+cur) : '';
-    optionList(dayEl, 1, max, '일', '일');
-    dayEl.value = keep;
+    if (dayEl.value && +dayEl.value > max) {
+      dayEl.value = String(max);
+      toast($(pre + 'Month').value + '월은 ' + max + '일까지라 ' + max + '일로 맞췄어요');
+    }
   }
   function setSelects(pre, birth) {
     var b = birth ? birth.split('-') : ['', '', ''];
@@ -852,7 +961,7 @@
 
     ['bYear', 'bMonth', 'bDay'].forEach(function (id) {
       $(id).addEventListener('change', function () {
-        if (id === 'bYear' || id === 'bMonth') syncDays('b');
+        syncDays('b');
         applyBirth(birthFromSelects('b'), false, false);
       });
     });
@@ -871,6 +980,13 @@
     /* 오디오 잠금 해제(첫 터치) */
     ['pointerdown', 'touchstart'].forEach(function (ev) {
       window.addEventListener(ev, primeAudio, { once: true, passive: true });
+    });
+
+    var mb = $('btnMusicMore');
+    if (mb) mb.addEventListener('click', function () {
+      musicShift++;
+      var r = state.days[todayKey];
+      if (r) paintMusic(r, view(r));
     });
 
     $('btnCard').addEventListener('click', saveCard);

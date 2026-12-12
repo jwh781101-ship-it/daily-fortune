@@ -32,7 +32,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="./styles.css?v=14">
+<link rel="stylesheet" href="./styles.css?v=15">
 
 <script type="application/ld+json">
 {
@@ -101,18 +101,18 @@
       <button class="cookie-btn" id="cookieBtn" type="button" aria-label="오늘의 포춘쿠키를 깨뜨립니다">
         <span class="cookie-stage" id="cookieStage">
           <picture class="ck-whole">
-            <source type="image/webp" srcset="./assets/cookie-whole.webp?v=14">
-            <img src="./assets/cookie-whole.png?v=14" width="600" height="514" alt="" decoding="async" fetchpriority="high">
+            <source type="image/webp" srcset="./assets/cookie-whole.webp?v=15">
+            <img src="./assets/cookie-whole.png?v=15" width="600" height="514" alt="" decoding="async" fetchpriority="high">
           </picture>
 
           <span class="ck-halves" aria-hidden="true">
             <picture class="ck-half ck-l">
-              <source type="image/webp" srcset="./assets/cookie-left.webp?v=14">
-              <img src="./assets/cookie-left.png?v=14" width="600" height="514" alt="" decoding="async">
+              <source type="image/webp" srcset="./assets/cookie-left.webp?v=15">
+              <img src="./assets/cookie-left.png?v=15" width="600" height="514" alt="" decoding="async">
             </picture>
             <picture class="ck-half ck-r">
-              <source type="image/webp" srcset="./assets/cookie-right.webp?v=14">
-              <img src="./assets/cookie-right.png?v=14" width="600" height="514" alt="" decoding="async">
+              <source type="image/webp" srcset="./assets/cookie-right.webp?v=15">
+              <img src="./assets/cookie-right.png?v=15" width="600" height="514" alt="" decoding="async">
             </picture>
           </span>
 
@@ -196,10 +196,22 @@
         <h2 class="sec-title" id="t-quote"><span>💬 오늘의 명언</span></h2>
         <figure class="quote">
           <span class="quote-tape" aria-hidden="true"></span>
-          <blockquote><p id="resQuote">—</p></blockquote>
-          <figcaption id="resAuthor">—</figcaption>
-          <p class="q-note" id="resNote">—</p>
+          <div class="quote-body">
+            <div class="quote-text">
+              <blockquote><p id="resQuote">—</p></blockquote>
+              <figcaption id="resAuthor">—</figcaption>
+              <p class="q-note" id="resNote">—</p>
+            </div>
+            <a class="quote-who" id="resWho" hidden target="_blank" rel="noopener" aria-label="명언 인물">
+              <span class="who-frame">
+                <img id="resWhoImg" alt="" width="96" height="120" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+                <b class="who-emblem" id="resWhoEmblem" aria-hidden="true"></b>
+              </span>
+              <span class="who-name" id="resWhoName"></span>
+            </a>
+          </div>
         </figure>
+        <p class="who-credit" id="whoCredit" hidden>인물 사진: 위키백과(위키미디어 공용)</p>
       </section>
 
       <section class="block" aria-labelledby="t-lucky">
@@ -218,6 +230,16 @@
             <span class="v action" id="resAction">—</span>
           </div>
         </div>
+      </section>
+
+      <section class="block music-block" aria-labelledby="t-music">
+        <h2 class="sec-title" id="t-music"><span>🎧 오늘의 추천 음악</span></h2>
+        <p class="music-why" id="musicWhy">—</p>
+        <div class="music-grid" id="musicGrid"></div>
+        <div class="music-more">
+          <button class="mini-btn" id="btnMusicMore" type="button">🔀 다른 노래 보기</button>
+        </div>
+        <p class="music-note">유튜브가 열려요. 영상이 바뀌었다면 검색 결과에서 찾아 주세요.</p>
       </section>
 
       <button class="btn sweet" id="btnRework" type="button" hidden>🎂 생년월일 적용해서 다시 보기</button>
@@ -343,10 +365,12 @@
 <!-- 광고 자리: AdSense 승인 후 아래 영역에 광고 단위를 넣으면 됩니다. -->
 <div id="ad-slot" class="ad-slot" hidden></div>
 
-<script src="./data/fortunes.js?v=14" defer></script>
-<script src="./data/quotes.js?v=14" defer></script>
-<script src="./data/birth.js?v=14" defer></script>
-<script src="./card.js?v=14" defer></script>
-<script src="./app.js?v=14" defer></script>
+<script src="./data/fortunes.js?v=15" defer></script>
+<script src="./data/quotes.js?v=15" defer></script>
+<script src="./data/birth.js?v=15" defer></script>
+<script src="./data/music.js?v=15" defer></script>
+<script src="./data/authors.js?v=15" defer></script>
+<script src="./card.js?v=15" defer></script>
+<script src="./app.js?v=15" defer></script>
 </body>
 </html>

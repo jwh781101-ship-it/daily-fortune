@@ -689,3 +689,45 @@ body::before{
   *,*::before,*::after{animation-duration:.001ms !important;animation-delay:0ms !important;transition-duration:.001ms !important}
   .ck-whole,.btn.sweet,.bg-star{animation:none}
 }
+
+
+/* ── 명언: 오른쪽 인물 사진 ───────────────────────── */
+.quote-body{display:flex;align-items:center;gap:14px}
+.quote-text{flex:1;min-width:0;text-align:left}
+.quote-text figcaption{margin-top:8px}
+.quote-who{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;gap:6px;width:92px;text-decoration:none;color:inherit}
+.quote-who[hidden]{display:none}
+.who-frame{
+  position:relative;display:block;width:84px;height:104px;
+  background:#fff;border:var(--line);border-radius:14px;overflow:hidden;
+  box-shadow:0 4px 0 rgba(46,36,23,.2);transform:rotate(2.2deg);
+}
+.who-frame img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 18%}
+.who-frame.emblem{background:linear-gradient(160deg,#FFE9A8,#FFD0DD)}
+.who-frame.emblem img{display:none}
+.who-emblem{display:none;position:absolute;inset:0;align-items:center;justify-content:center;font-size:44px;font-weight:400}
+.who-frame.emblem .who-emblem{display:flex}
+.who-name{font-size:11px;font-weight:700;color:#8A6A2A;text-align:center;line-height:1.25;word-break:keep-all}
+.who-credit{margin:8px 0 0;text-align:center;font-size:10.5px;color:var(--ink-3)}
+@media (max-width:340px){.quote-body{flex-direction:column}.quote-text{text-align:center}}
+
+/* ── 오늘의 추천 음악 ─────────────────────────────── */
+.music-why{margin:0 0 12px;text-align:center;font-size:13px;color:var(--ink-2);word-break:keep-all}
+.music-grid{display:grid;grid-template-columns:1fr;gap:12px}
+.song{
+  display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink);
+  background:#fff;border:var(--line);border-radius:18px;padding:10px 12px;
+  box-shadow:var(--soft);position:relative;min-width:0;
+}
+.song:active{transform:translateY(2px);box-shadow:0 2px 0 rgba(46,36,23,.13)}
+.song-thumb{flex:0 0 auto;position:relative;width:96px;height:60px;border-radius:10px;overflow:hidden;background:linear-gradient(135deg,#FFE066,#FF9F1C);border:2px solid var(--ink);display:flex;align-items:center;justify-content:center;font-size:26px}
+.song-thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.song-thumb i{position:absolute;right:4px;bottom:4px;font-style:normal;font-size:10px;background:#ff0033;color:#fff;border-radius:6px;padding:1px 5px;font-weight:700}
+.song-info{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+.song-tag{align-self:flex-start;font-size:10px;font-weight:700;border-radius:999px;padding:1px 8px;border:2px solid var(--ink);background:var(--butter)}
+.song-tag.p{background:#C9E7FF}
+.song-info b{font-size:14.5px;line-height:1.3;word-break:keep-all}
+.song-info em{font-style:normal;font-size:12px;color:var(--ink-3)}
+.song-go{font-size:11.5px;font-weight:700;color:#d0002a;margin-top:2px}
+.music-more{display:flex;justify-content:center;margin-top:12px}
+.music-note{margin:10px 0 0;text-align:center;font-size:10.5px;color:var(--ink-3)}
